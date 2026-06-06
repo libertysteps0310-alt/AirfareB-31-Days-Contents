@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>(AB) — Content Plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue:#004aad;--blue-700:#003a87;--blue-900:#01224f;
+    --white:#ffffff;--ink:#0a1f3c;--muted:#5b6b85;
+    --accent:#ff8c42;--accent-soft:#ffb27a;
+    --tint:#eef3fb;--tint-2:#f7faff;--line:#dde6f3;
+    --shadow:0 24px 60px -28px rgba(0,42,120,.4);
+    --fd:'Bricolage Grotesque',sans-serif;--fb:'Plus Jakarta Sans',sans-serif;--fm:'DM Mono',monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--fb);color:var(--ink);background:var(--tint-2);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:9999;opacity:.03;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 26px}
+  h1,h2,h3,h4{font-family:var(--fd);line-height:1.05;letter-spacing:-.02em}
+  .eyebrow{font-family:var(--fm);font-size:.72rem;letter-spacing:.22em;text-transform:uppercase}
+
+  /* NAV */
+  header{position:fixed;top:0;left:0;right:0;z-index:1000;transition:.35s;padding:18px 0}
+  header.scrolled{background:rgba(255,255,255,.9);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line);padding:11px 0}
+  .nav{display:flex;align-items:center;justify-content:space-between}
+  .brand{display:flex;align-items:center;gap:.5rem;font-family:var(--fd);font-weight:800;font-size:1.35rem;color:#fff;text-decoration:none;letter-spacing:-.03em;transition:.35s}
+  header.scrolled .brand{color:var(--blue)}
+  .brand .mk{width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:var(--accent);flex:none;box-shadow:0 8px 18px -8px rgba(255,140,66,.7)}
+  .brand .mk svg{width:19px;height:19px}
+  .jump{display:flex;gap:24px}
+  .jump a{font-size:.86rem;font-weight:500;text-decoration:none;color:rgba(255,255,255,.8);transition:.3s}
+  header.scrolled .jump a{color:var(--ink)}
+  .jump a:hover{color:var(--accent)}
+  .mtoggle{display:none}
+
+  /* HERO */
+  .hero{min-height:78vh;display:flex;align-items:center;color:#fff;position:relative;overflow:hidden;padding:120px 0 70px;
+    background:radial-gradient(120% 90% at 85% 115%,rgba(255,140,66,.5),transparent 45%),radial-gradient(90% 70% at 8% -5%,#0a5fcf,transparent 50%),linear-gradient(160deg,var(--blue),var(--blue-900))}
+  .hero .gridbg{position:absolute;inset:0;opacity:.5;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:60px 60px;mask-image:radial-gradient(120% 80% at 50% 30%,#000 30%,transparent 80%)}
+  .hero .wrap{position:relative;z-index:2}
+  .hero .eyebrow{color:var(--accent-soft);display:inline-flex;align-items:center;gap:.6em;margin-bottom:26px}
+  .hero .eyebrow .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);animation:pulse 2.2s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,140,66,.6)}70%{box-shadow:0 0 0 10px rgba(255,140,66,0)}100%{box-shadow:0 0 0 0 rgba(255,140,66,0)}}
+  .hero h1{font-size:clamp(2.6rem,7.5vw,5rem);font-weight:800;letter-spacing:-.03em;max-width:14ch}
+  .hero .lead{font-size:clamp(1.05rem,2.4vw,1.5rem);color:rgba(255,255,255,.85);margin:14px 0 34px;font-family:var(--fm)}
+  .theme-index{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:10px}
+  .ti{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:18px 16px;text-decoration:none;transition:.3s}
+  .ti:hover{background:rgba(255,255,255,.13);transform:translateY(-4px)}
+  .ti .tn{font-family:var(--fm);font-size:.72rem;letter-spacing:.14em;color:var(--accent-soft)}
+  .ti .tt{display:block;color:#fff;font-family:var(--fd);font-weight:600;font-size:.96rem;margin-top:8px;line-height:1.25}
+
+  /* SECTION */
+  section{position:relative}
+  .pad{padding:84px 0}
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s,transform .7s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  /* OVERVIEW */
+  .overview{background:#fff;border-bottom:1px solid var(--line)}
+  .ov-head{text-align:center;max-width:620px;margin:0 auto 50px}
+  .ov-head .eyebrow{color:var(--accent);display:block;margin-bottom:14px}
+  .ov-head h2{font-size:clamp(1.9rem,4vw,2.8rem)}
+  .ov-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:24px}
+  .ov-card{border:1px solid var(--line);border-radius:20px;padding:32px;background:var(--tint-2)}
+  .ov-card.full{grid-column:1/-1}
+  .ov-card h3{font-size:1.05rem;font-family:var(--fm);font-weight:500;letter-spacing:.04em;text-transform:uppercase;color:var(--blue);margin-bottom:18px}
+  .aud{display:flex;flex-direction:column;gap:12px}
+  .aud li{display:flex;align-items:center;gap:14px;list-style:none;font-weight:500}
+  .aud .lt{width:30px;height:30px;border-radius:8px;background:var(--blue);color:#fff;display:grid;place-items:center;font-family:var(--fd);font-weight:700;font-size:.9rem;flex:none}
+  .goals{counter-reset:g;display:flex;flex-direction:column;gap:14px}
+  .goals li{list-style:none;display:flex;gap:14px;align-items:flex-start;font-weight:500}
+  .goals li::before{counter-increment:g;content:counter(g);width:28px;height:28px;border-radius:50%;background:var(--accent);color:#3a1a00;font-family:var(--fd);font-weight:700;display:grid;place-items:center;flex:none;font-size:.85rem}
+  .struct{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .struct .s{border:1px solid var(--line);border-radius:14px;padding:20px;background:#fff;text-align:center}
+  .struct .s b{font-family:var(--fd);font-size:1.5rem;color:var(--blue);display:block}
+  .struct .s span{font-size:.88rem;color:var(--muted)}
+
+  /* WEEK HEADER */
+  .week-band{padding:70px 0 30px}
+  .week-head{background:linear-gradient(160deg,var(--blue),var(--blue-900));border-radius:26px;padding:40px;color:#fff;position:relative;overflow:hidden;box-shadow:var(--shadow)}
+  .week-head::before{content:"";position:absolute;inset:0;background:radial-gradient(70% 120% at 100% 0%,rgba(255,140,66,.35),transparent 55%)}
+  .week-head>*{position:relative;z-index:2}
+  .week-head .wk-n{font-family:var(--fm);font-size:.8rem;letter-spacing:.2em;color:var(--accent-soft)}
+  .week-head .wk-theme{font-size:clamp(1.6rem,4vw,2.6rem);font-weight:800;margin:12px 0 8px;text-transform:uppercase;max-width:18ch}
+  .wk-meta{display:grid;grid-template-columns:2fr 1fr;gap:30px;margin-top:26px;border-top:1px solid rgba(255,255,255,.16);padding-top:24px}
+  .wk-meta h4{font-family:var(--fm);font-weight:500;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent-soft);margin-bottom:12px}
+  .wk-meta ul{list-style:none;display:flex;flex-direction:column;gap:6px;font-size:.94rem;color:rgba(255,255,255,.88)}
+  .wk-meta .chips{display:flex;gap:8px;flex-wrap:wrap}
+  .wk-meta .chips span{background:rgba(255,255,255,.12);border-radius:999px;padding:.3rem .8rem;font-size:.82rem}
+  .flow{margin-top:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+  .flow .f{background:rgba(255,255,255,.07);border-radius:10px;padding:10px 12px;font-size:.8rem;color:rgba(255,255,255,.82);font-family:var(--fm)}
+  .flow .f b{color:#fff}
+
+  /* DAY CARDS */
+  .days{display:flex;flex-direction:column;gap:22px}
+  .day{background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 10px 30px -22px rgba(0,42,120,.35)}
+  .day-top{display:flex;align-items:center;gap:18px;padding:24px 30px;border-bottom:1px solid var(--line);background:var(--tint-2)}
+  .day-num{display:flex;flex-direction:column;align-items:center;justify-content:center;width:62px;height:62px;border-radius:16px;background:var(--blue);color:#fff;flex:none}
+  .day-num .dl{font-family:var(--fm);font-size:.56rem;letter-spacing:.16em;opacity:.8}
+  .day-num .dn{font-family:var(--fd);font-weight:800;font-size:1.6rem;line-height:1}
+  .day-top .meta{flex:1;min-width:0}
+  .day-top .pills{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+  .pill{font-family:var(--fm);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;padding:.28rem .7rem;border-radius:999px}
+  .pill.type{background:var(--blue);color:#fff}
+  .pill.type.car{background:var(--accent);color:#3a1a00}
+  .pill.obj{background:var(--tint);color:var(--blue);border:1px solid var(--line)}
+  .day-top .ic{width:50px;height:50px;border-radius:13px;background:var(--tint);color:var(--blue);display:grid;place-items:center;flex:none}
+  .day-top .ic svg{width:26px;height:26px}
+  .day-body{padding:30px}
+  .ctitle{font-family:var(--fm);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+  .headline{font-family:var(--fd);font-weight:800;font-size:clamp(1.4rem,3vw,2rem);text-transform:uppercase;line-height:1.04;color:var(--ink)}
+  .subhead{font-size:1.05rem;color:var(--blue);font-weight:600;margin-top:8px}
+  .block{margin-top:22px}
+  .block .lbl{font-family:var(--fm);font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+  .caption{color:#27364d;font-size:1rem}
+  .caption .ln{display:block;min-height:.4em}
+  .hashtags{color:var(--blue);font-weight:600;font-size:.95rem;margin-top:6px}
+  .cta{display:flex;align-items:flex-start;gap:12px;background:linear-gradient(120deg,rgba(255,140,66,.12),rgba(0,74,173,.07));border:1px dashed rgba(255,140,66,.5);border-radius:14px;padding:16px 18px;margin-top:22px}
+  .cta svg{width:20px;height:20px;color:var(--accent);flex:none;margin-top:2px}
+  .cta .ct{font-weight:600;color:var(--ink)}
+  .cta .lbl{font-family:var(--fm);font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:3px}
+
+  /* slides */
+  .slides{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin-top:14px}
+  .slide{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--tint-2);position:relative;transition:.3s}
+  .slide:hover{border-color:var(--accent);transform:translateY(-3px)}
+  .slide .sn{font-family:var(--fm);font-size:.62rem;letter-spacing:.14em;color:var(--accent);text-transform:uppercase}
+  .slide .st{font-family:var(--fd);font-weight:700;font-size:1rem;margin-top:6px;color:var(--ink);line-height:1.2}
+  .slide .sb{font-size:.86rem;color:var(--muted);margin-top:6px}
+  .slide.cover{background:var(--blue);border-color:var(--blue)}
+  .slide.cover .sn{color:var(--accent-soft)}
+  .slide.cover .st{color:#fff}
+
+  /* visual direction */
+  .visual{margin-top:26px;border-top:1px solid var(--line);padding-top:22px}
+  .visual .vh{display:flex;align-items:center;gap:8px;font-family:var(--fm);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--blue);margin-bottom:16px}
+  .visual .vh svg{width:16px;height:16px}
+  .vgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+  .vf{background:var(--tint-2);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .vf .k{font-family:var(--fm);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:5px}
+  .vf .v{font-size:.92rem;color:#27364d;font-weight:500}
+
+  /* feed check */
+  .feedcheck{margin-top:34px;background:var(--ink);color:#fff;border-radius:22px;padding:30px 34px}
+  .feedcheck h4{font-family:var(--fm);font-weight:500;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent-soft);margin-bottom:18px}
+  .fc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+  .fc{display:flex;gap:10px;align-items:center;font-size:.9rem;color:rgba(255,255,255,.85)}
+  .fc b{font-family:var(--fm);color:var(--accent-soft);min-width:54px}
+
+  /* FINAL */
+  .final{background:linear-gradient(160deg,var(--blue),var(--blue-900));color:#fff;text-align:center;position:relative;overflow:hidden}
+  .final::before{content:"";position:absolute;inset:0;background:radial-gradient(100% 120% at 50% 120%,rgba(255,140,66,.45),transparent 55%)}
+  .final .wrap{position:relative;z-index:2}
+  .final .eyebrow{color:var(--accent-soft);margin-bottom:16px;display:block}
+  .final h2{font-size:clamp(1.9rem,4.5vw,3rem);text-transform:uppercase}
+  .mix{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:44px;max-width:920px;margin-inline:auto}
+  .mix .m{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:18px;padding:26px 16px}
+  .mix .m b{font-family:var(--fd);font-weight:800;font-size:2.4rem;color:#fff;display:block}
+  .mix .m span{font-size:.82rem;color:rgba(255,255,255,.78);display:block;margin-top:6px;line-height:1.3}
+
+  /* FOOTER */
+  footer{background:var(--ink);color:rgba(255,255,255,.6);padding:54px 0 38px}
+  .foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px}
+  footer .brand{color:#fff}
+  .ftags{display:flex;gap:14px;flex-wrap:wrap}
+  .ftags span{font-family:var(--fm);font-size:.78rem;color:rgba(255,255,255,.45)}
+
+  @media(max-width:880px){
+    .ov-grid{grid-template-columns:1fr}
+    .theme-index{grid-template-columns:1fr 1fr}
+    .wk-meta{grid-template-columns:1fr;gap:22px}
+    .mix{grid-template-columns:1fr 1fr}
+  }
+  @media(max-width:640px){
+    .wrap{padding:0 18px}
+    .pad{padding:60px 0}
+    .jump{position:fixed;inset:0 0 0 auto;width:74%;max-width:300px;background:var(--blue-900);flex-direction:column;justify-content:center;padding:36px;gap:22px;transform:translateX(100%);transition:.35s;z-index:1001}
+    .jump.open{transform:none}
+    .jump a{color:#fff;font-size:1.1rem}
+    .mtoggle{display:grid;place-items:center;width:42px;height:42px;background:rgba(255,255,255,.12);border:none;border-radius:10px;z-index:1002;cursor:pointer}
+    header.scrolled .mtoggle{background:var(--tint)}
+    .mtoggle span,.mtoggle span::before,.mtoggle span::after{display:block;width:18px;height:2px;background:#fff;position:relative}
+    header.scrolled .mtoggle span,header.scrolled .mtoggle span::before,header.scrolled .mtoggle span::after{background:var(--ink)}
+    .mtoggle span::before{content:"";position:absolute;top:-6px}.mtoggle span::after{content:"";position:absolute;top:6px}
+    .day-top{flex-wrap:wrap;padding:18px 20px}
+    .day-body{padding:22px}
+    .struct,.theme-index{grid-template-columns:1fr}
+    .mix{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<header id="hdr">
+  <div class="wrap nav">
+    <a href="#top" class="brand" aria-label="Back to top"><span class="mk"><svg viewBox="0 0 24 24" fill="none"><path d="M2 16l20-7-7 13-2.5-5.5L7 14z" fill="#3a1a00"/></svg></span></a>
+    <nav class="jump" id="jump">
+      <a href="#overview">Overview</a><a href="#week1">Week 1</a><a href="#week2">Week 2</a><a href="#week3">Week 3</a><a href="#week4">Week 4</a><a href="#result">Result</a>
+    </nav>
+    <button class="mtoggle" id="mt" aria-label="Menu"><span></span></button>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="gridbg"></div>
+  <div class="wrap">
+    <span class="eyebrow"><span class="dot"></span>You book the flight. We keep watching.</span>
+    <h1>31-Day Content Plan</h1>
+    <div class="theme-index">
+      <a class="ti" href="#week1"><span class="tn">WEEK 1</span><span class="tt">Most Travelers Don't Know This Problem Exists</span></a>
+      <a class="ti" href="#week2"><span class="tn">WEEK 2</span><span class="tt">Proof That Monitoring Your Flight Matters</span></a>
+      <a class="ti" href="#week3"><span class="tn">WEEK 3</span><span class="tt">Become The Trusted Airfare Expert</span></a>
+      <a class="ti" href="#week4"><span class="tn">WEEK 4</span><span class="tt">Turn Trust Into Action</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- OVERVIEW -->
+<section class="overview pad" id="overview">
+  <div class="wrap">
+    <div class="ov-head reveal">
+      <span class="eyebrow">Strategy</span>
+      <h2>Targeting all traveler segments</h2>
+    </div>
+    <div class="ov-grid">
+      <div class="ov-card reveal">
+        <h3>Primary target audience</h3>
+        <ul class="aud">
+          <li><span class="lt">A</span>Frequent travelers/business travelers</li>
+          <li><span class="lt">B</span>Families &amp; vacation travelers</li>
+          <li><span class="lt">C</span>General travelers (everyone who flies)</li>
+          <li><span class="lt">D</span>Travel-hackers/points &amp; miles enthusiasts</li>
+        </ul>
+      </div>
+      <div class="ov-card reveal">
+        <h3>Targeting all traveler segments</h3>
+        <ul class="goals">
+          <li>Educate people that airfare can drop after booking.</li>
+          <li>Build trust that (AB) is legitimate.</li>
+          <li>Show proof that savings actually happen.</li>
+        </ul>
+      </div>
+      <div class="ov-card full reveal">
+        <h3>Structure the month as</h3>
+        <div class="struct">
+          <div class="s"><b>15</b><span>Carousels (Education + Trust)</span></div>
+          <div class="s"><b>10</b><span>Single Image Posts (Savings + Statistics + Awareness)</span></div>
+          <div class="s"><b>5</b><span>Authority/Brand Posts</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="content"></div>
+
+<!-- FINAL -->
+<section class="final pad" id="result">
+  <div class="wrap">
+    <span class="eyebrow">Final 31-Day Feed Result</span>
+    <h2>Content Mix</h2>
+    <div class="mix">
+      <div class="m reveal"><b>13</b><span>Single Image Posts</span></div>
+      <div class="m reveal"><b>9</b><span>Educational Carousels</span></div>
+      <div class="m reveal"><b>4</b><span>Process/Service Carousels</span></div>
+      <div class="m reveal"><b>3</b><span>Trust/Social Proof Posts</span></div>
+      <div class="m reveal"><b>2</b><span>Conversion-Focused Posts</span></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <a href="#top" class="brand"><span class="mk"><svg viewBox="0 0 24 24" fill="none"><path d="M2 16l20-7-7 13-2.5-5.5L7 14z" fill="#3a1a00"/></svg></span>(AB)</a>
+    <div class="ftags"><span>#TravelSmarter</span><span>#AirfareSavings</span><span>#(AB)</span><span>#TravelTips</span><span>#FlightDeals</span></div>
+  </div>
+</footer>
+
+<script>
+/* ---------- ICON LIBRARY ---------- */
+const I={
+plane:'<path d="M2 16l20-7-7 13-2.5-5.5L7 14z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>',
+terminal:'<path d="M3 21h18M5 21V10l7-4 7 4v11M9 21v-5h6v5" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 6V3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',
+dashboard:'<rect x="3" y="3" width="18" height="18" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M3 9h18M9 9v12" stroke="currentColor" stroke-width="1.6"/>',
+route:'<circle cx="6" cy="18" r="2" stroke="currentColor" stroke-width="1.6"/><circle cx="18" cy="6" r="2" stroke="currentColor" stroke-width="1.6"/><path d="M7.5 16.5 16.5 7.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="1 3"/>',
+bell:'<path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>',
+seat:'<path d="M5 11V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v6m0 0h6a2 2 0 0 1 2 2v3H3v-3a2 2 0 0 1 2-2zM6 19v2M18 19v2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>',
+compare:'<path d="M12 3v18M5 8 3 11h4zM19 8l-2 3h4z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M3 11a2 2 0 0 0 4 0M17 11a2 2 0 0 0 4 0M8 20h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>',
+palm:'<circle cx="12" cy="8" r="3" stroke="currentColor" stroke-width="1.5"/><path d="M3 18c2-2 4-2 6 0s4 2 6 0 4-2 6 0M3 21c2-2 4-2 6 0s4 2 6 0 4-2 6 0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>',
+family:'<circle cx="8" cy="7" r="2.5" stroke="currentColor" stroke-width="1.5"/><circle cx="16" cy="8" r="2" stroke="currentColor" stroke-width="1.5"/><path d="M3 20c0-3 2.2-5 5-5s5 2 5 5M13 20c.3-2.3 1.8-4 3.5-4S20 17.7 20 20" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>',
+sun:'<circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.5"/><path d="M12 2v2M12 20v2M4 12H2M22 12h-2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>',
+screens:'<rect x="3" y="4" width="18" height="12" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M8 20h8M12 16v4M7 8l2 2 2-3 2 4 2-2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>',
+myth:'<circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="m9 9 6 6m0-6-6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>',
+phone:'<rect x="7" y="2" width="10" height="20" rx="2.5" stroke="currentColor" stroke-width="1.6"/><path d="M11 18h2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',
+trend:'<path d="M3 17l5-5 4 4 8-9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 7v5h-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>',
+lounge:'<path d="M4 10V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2M3 10h18a1 1 0 0 1 1 1v5H2v-5a1 1 0 0 1 1-1zM5 16v3M19 16v3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>',
+board:'<rect x="3" y="4" width="18" height="14" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M6 8h5M6 11h7M6 14h4M15 8h3M15 11h3M15 14h3M9 18v2M15 18v2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>',
+analytics:'<path d="M4 20V10M9 20V4M14 20v-7M19 20V8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>',
+briefcase:'<rect x="3" y="7" width="18" height="13" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 12h18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',
+laptop:'<rect x="4" y="5" width="16" height="11" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M2 20h20M9 20l.5-2h5l.5 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>',
+group:'<circle cx="9" cy="8" r="3" stroke="currentColor" stroke-width="1.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 6.5a3 3 0 0 1 0 5.5M17 14c2.2.5 4 2.3 4 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>',
+monitor:'<rect x="3" y="4" width="18" height="13" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M9 21h6M12 17v4M7 9l2.5 2.5L13 8l4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>',
+view:'<path d="M3 21h18M6 21V8h5V3h7v18M6 12h5M14 8h2M14 12h2M14 16h2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>',
+star:'<path d="m12 3 2.6 5.6 6 .7-4.4 4.2 1.1 6L12 16.8 6.7 19.5l1.1-6L3.4 9.3l6-.7z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>',
+coffee:'<path d="M4 8h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 9h2a2 2 0 0 1 0 4h-2M6 2v2M10 2v2M14 2v2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>',
+checklist:'<path d="M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>',
+globe:'<circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" stroke="currentColor" stroke-width="1.4"/>',
+eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.5"/>',
+window:'<rect x="5" y="3" width="14" height="18" rx="7" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="13" r="2.5" stroke="currentColor" stroke-width="1.4"/><path d="M5.5 16h13" stroke="currentColor" stroke-width="1.4"/>',
+info:'<circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5"/><path d="M12 11v5m0-8h.01" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>',
+runway:'<circle cx="12" cy="9" r="3" stroke="currentColor" stroke-width="1.5"/><path d="M4 13h16M3 9h2M19 9h2M12 4V3M6.6 6.6 6 6M17.4 6.6l.6-.6M9 21l2-5M15 21l-2-5M12 16v5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>',
+walk:'<circle cx="13" cy="4" r="2" stroke="currentColor" stroke-width="1.5"/><path d="M9 21l2-6 3-2-1-4M14 9l3 1M11 15l-2 1-2 4M2 12h3M3 16h2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>'
+};
+
+/* ---------- THE FULL PLAN (verbatim) ---------- */
+const WEEKS=[
+{
+ id:'week1',n:'WEEK 1 CONTENT PLAN (DAYS 1–7)',theme:"Most Travelers Don't Know This Problem Exists",
+ goals:['Create awareness','Educate travelers','Introduce (AB)','Generate curiosity','Build trust'],
+ feed:['4 Single Images','3 Carousels'],
+ flow:['Day 1 → Airport Terminal','Day 2 → Travel Pricing Dashboard','Day 3 → Flight Route Map','Day 4 → Concierge Monitoring Concept','Day 5 → Airport Gate Scene','Day 6 → Educational Airline Concept','Day 7 → Vacation Destination Scene'],
+ days:[
+  {d:1,icon:'terminal',type:'Single Image',obj:'Awareness',headline:'YOUR FLIGHT MIGHT BE CHEAPER RIGHT NOW.',sub:'And you may never know unless someone is watching.',
+   caption:['Most travelers stop thinking about airfare the moment they book.',"But here's what many people don't realize:",'Flight prices continue changing after booking.','Sometimes they go up.','Sometimes they go down.',"And when they drop, travelers may be eligible for airline credits or savings opportunities depending on the airline's policy.",'That\'s where we come in.','You book the flight.','We keep watching.','✈️'],
+   hashtags:'#TravelSmarter #AirfareSavings #(AB) #TravelTips #FlightDeals',
+   cta:'Have a trip booked? Visit our website to see how it works.',
+   visual:[['Scene','Large modern airport terminal during golden hour.'],['Subject','Traveler standing near window overlooking aircraft.'],['Mood','Premium · Professional · Travel-focused'],['Layout','Top: Clean logo space · Center: Large headline · Bottom: Clean website area'],['Design Notes','Warm sunset light · Blue/orange color palette · Large white typography · Minimal text']]},
+  {d:2,icon:'dashboard',type:'Carousel',obj:'Education',ctitle:'3 REASONS FLIGHT PRICES DROP AFTER YOU BOOK',
+   slides:[['3 Reasons Flight Prices Drop After You Book',''],['Demand Changes','Airlines adjust prices based on how quickly seats are selling.'],['Competitor Fare Drops','When one airline lowers fares, competitors often follow.'],['Inventory Adjustments','Airlines regularly update seat inventory and pricing.'],['Most Travelers Never Notice','Once they book, they stop checking.'],["That's Where (AB) Helps",'We continue monitoring after you book.'],["You Book The Flight. We'll Watch The Price.",'']],
+   caption:['Many travelers assume airfare is locked once they purchase.','The reality?','Airline pricing changes constantly.','That means some travelers miss opportunities simply because they stop checking.',"Swipe through to learn why airfare can change even after you've booked."],
+   cta:'Save this for your next trip.',
+   visual:[['Scene','Travel-tech dashboard concept.'],['Style','Premium SaaS design.'],['Elements','Airfare graphs · Flight route maps · Pricing indicators · Monitoring icons'],['Color','Travel blue · White · Subtle orange highlights'],['Layout','Consistent carousel design throughout.']]},
+  {d:3,icon:'route',type:'Single Image',obj:'Trust Building',headline:'43% OF FLIGHTS WE TRACK DROP IN PRICE',sub:"That's why monitoring matters.",
+   caption:['Most people spend hours searching for the best fare before booking.','Very few spend time checking afterward.','Our data tells a different story.','43% of the flights we monitor experience a price drop.',"That doesn't mean every traveler will save.",'But it does mean opportunities happen more often than most people think.'],
+   cta:'Would you keep checking prices after booking?',
+   visual:[['Scene','Flight route map visualization.'],['Elements','World map · Flight paths · Airline routes · Large statistic'],['Mood','Data-driven · Trustworthy'],['Layout','Statistic as hero element.']]},
+  {d:4,icon:'bell',type:'Carousel',obj:'Process Education',ctitle:'WHAT HAPPENS AFTER YOU SUBMIT YOUR FLIGHT?',
+   slides:[['What Happens After You Submit Your Flight?',''],['Book Your Flight Normally','Use any airline or booking platform.'],['Submit Your Itinerary','Share your flight details.'],['We Monitor Pricing','Our system keeps watching for changes.'],['Price Drops','A lower fare becomes available.'],['You Receive An Alert',"We'll let you know."],['You Save Time And Money','Simple.']],
+   caption:['Many people ask:','"How does (AB) actually work?"','Here\'s the simple version.','You continue planning your trip.','We continue watching the airfare.','Swipe to see the full process.'],
+   cta:'Save this post for future travel.',
+   visual:[['Scene','Travel concierge monitoring concept.'],['Elements','Smartphone notifications · Travel dashboard · Flight tracking interface · Modern technology visuals'],['Style','Premium startup brand aesthetic.']]},
+  {d:5,icon:'seat',type:'Single Image',obj:'Mindset Shift',headline:"BOOKING YOUR FLIGHT ISN'T THE END OF THE STORY",
+   caption:['Most travelers think airfare research ends the moment they click "purchase."','But airline pricing continues moving.',"The best opportunity to save may happen after you've already booked.","That's why monitoring matters."],
+   cta:'Have you ever checked a flight after booking?',
+   visual:[['Scene','Airport gate waiting area.'],['Subject','Traveler looking at phone.'],['Mood','Quiet · Reflective · Premium'],['Layout','Minimal text. Large visual impact.']]},
+  {d:6,icon:'compare',type:'Carousel',obj:'Education',ctitle:"AIRLINE CREDIT VS REFUND: WHAT'S THE DIFFERENCE?",
+   slides:[['Airline Credit vs Refund',''],['What Is An Airline Credit?','Future travel value issued by the airline.'],['What Is A Refund?','Money returned directly to you.'],['Every Airline Has Different Rules','Policies vary.'],['Why Credits Still Matter','They can reduce future travel costs.'],['Price Drops Create Opportunities','Depending on airline policies.'],['Travel Smarter. Stay Informed.','']],
+   caption:['Not all savings come back the same way.',"Sometimes it's a refund.","Sometimes it's an airline credit.",'Both can create value for future travel.','Understanding the difference helps travelers make smarter decisions.'],
+   cta:'Save this post for future reference.',
+   visual:[['Scene','Educational airline infographic.'],['Elements','Boarding pass graphics · Airline credit cards · Refund icons · Comparison layout'],['Style','Clean infographic. Highly shareable.']]},
+  {d:7,icon:'palm',type:'Single Image',obj:'Engagement',headline:'WHAT WOULD YOU DO WITH AN EXTRA $200 IN TRAVEL SAVINGS?',
+   caption:['Extra luggage?','A nicer hotel?','A better dinner?','An excursion?','Airport lounge access?','Small airfare savings can create a better travel experience.','What would you spend an extra $200 on?','👇 Tell us below.'],
+   cta:'Comment your answer.',
+   visual:[['Scene','Beautiful vacation destination. Not airport-focused.'],['Options','Santorini · Hawaii · Caribbean beach · European city'],['Mood','Aspirational'],['Layout','Large question headline. Clean logo space. Clean website space.']]}
+ ],
+ check:['Day 1 → Airport Terminal','Day 2 → Dashboard Concept','Day 3 → Flight Route Map','Day 4 → Concierge Monitoring','Day 5 → Airport Gate','Day 6 → Educational Comparison Graphic','Day 7 → Vacation Destination']
+},
+{
+ id:'week2',n:'WEEK 2 CONTENT PLAN (DAYS 8–14)',theme:'Proof That Monitoring Your Flight Matters',
+ goals:['Build trust','Show real-world value','Introduce savings opportunities','Reinforce the problem','Increase profile credibility'],
+ feed:['4 Single Images','3 Carousels'],
+ flow:['Day 8 → Family Airport Travel','Day 9 → Vacation Savings Concept','Day 10 → Airline Industry Scene','Day 11 → Myth-Busting Carousel','Day 12 → Phone/Price Checking Scene','Day 13 → Flight Price Timeline Concept','Day 14 → Statistic-Based Social Proof'],
+ days:[
+  {d:8,icon:'family',type:'Single Image',obj:'Social Proof',headline:'ONE FAMILY TRIP. $1,124 IN POTENTIAL SAVINGS.',sub:'Multiple tickets often mean bigger opportunities.',
+   caption:['When a family books 4, 5, or even 6 tickets, even small fare changes can add up quickly.','A $50 price drop per ticket?','That becomes hundreds of dollars.','The more travelers on the reservation, the greater the impact a fare change can have.','That\'s why families can benefit significantly from continued monitoring after booking.','✈️'],
+   cta:'Tag someone planning a family vacation.',
+   visual:[['Scene','Family walking through a bright airport terminal.'],['Subjects','Parents with luggage · Children excited for travel · Departure board in background'],['Mood','Optimistic · Aspirational · Travel-focused'],['Layout','Large savings headline. Logo space top. Website space bottom.'],['Feed Purpose',"Introduces human-focused travel imagery after Week 1's educational focus."]]},
+  {d:9,icon:'sun',type:'Carousel',obj:'Show Value',ctitle:'HOW A FLIGHT PRICE DROP CAN PAY FOR PART OF YOUR VACATION',
+   slides:[['How A Flight Price Drop Can Pay For Part Of Your Vacation',''],['Your Flight Drops By $100',''],["That's $100 Back In Your Travel Budget",''],['Dinner For Two OR Airport Lounge Access',''],['Hotel Upgrade OR Excursion Activity',''],['Small Fare Changes Create Real Travel Value',''],["You Book The Flight. We'll Watch The Price.",'']],
+   caption:['Many travelers only think about airfare savings in terms of dollars.','But what if those savings paid for a better vacation experience?','A fare drop could mean:','✔ Better meals','✔ Better hotels','✔ More activities','✔ More flexibility','Every dollar matters.'],
+   cta:'Save this for your next trip.',
+   visual:[['Scene','Luxury vacation moodboard concept.'],['Elements','Beach destination · Resort pool · Travel experiences · Upgrade imagery'],['Style','Premium travel magazine aesthetic.'],['Purpose','Show what airfare savings can become.']]},
+  {d:10,icon:'screens',type:'Single Image',obj:'Curiosity',headline:"AIRLINES WON'T EMAIL YOU EVERY TIME A PRICE DROPS.",sub:"That's why monitoring matters.",
+   caption:['Flight prices change constantly.','The challenge?',"Most travelers aren't checking.","And airlines aren't typically sending alerts every time a lower fare appears.",'By the time travelers notice, the opportunity may be gone.','Monitoring helps close that gap.'],
+   cta:'Have you ever checked your fare after booking?',
+   visual:[['Scene','Airport operations center.'],['Elements','Airline systems · Departure screens · Flight activity'],['Mood','Behind-the-scenes'],['Layout','Headline dominant. Minimal distractions.']]},
+  {d:11,icon:'myth',type:'Carousel',obj:'Education + Myth Busting',ctitle:'5 BIGGEST AIRFARE MYTHS',
+   slides:[['5 Biggest Airfare Myths',''],["Myth #1 — Once You Book, You're Stuck",''],['Myth #2 — Flight Prices Only Go Up',''],['Myth #3 — Only Frequent Flyers Benefit',''],['Myth #4 — Monitoring Takes Too Much Time',''],["Myth #5 — Small Fare Drops Don't Matter",''],['Travel Smarter. Stay Informed.','']],
+   caption:['Travel advice is full of myths.','Some cost travelers money.','Others create confusion.','Swipe through to separate fact from fiction.'],
+   cta:'Which myth surprised you most?',
+   visual:[['Scene','Modern myth-vs-fact educational design.'],['Elements','Bold X icons · Check marks · Airline visuals · Boarding passes'],['Style','Highly shareable carousel.'],['Feed Purpose','Breaks up photo-heavy posts with graphic-heavy content.']]},
+  {d:12,icon:'phone',type:'Single Image',obj:'Pain Point Awareness',headline:'MOST TRAVELERS STOP CHECKING PRICES TOO SOON.',
+   caption:['The average traveler spends hours researching before booking.','Then they never look again.','Meanwhile, airfare continues changing.',"The challenge isn't finding the lowest fare.","It's knowing when opportunities appear after purchase."],
+   cta:'Would you keep checking every day?',
+   visual:[['Scene','Traveler sitting at airport gate checking phone.'],['Mood','Reflective'],['Elements','Mobile phone · Flight app · Airport seating'],['Layout','Clean, minimal. Large headline.']]},
+  {d:13,icon:'trend',type:'Carousel',obj:'Authority',ctitle:'THE JOURNEY OF A FLIGHT PRICE',
+   slides:[['The Journey Of A Flight Price',''],['Flight Opens For Sale',''],['Demand Begins Changing',''],['Competitors Adjust Fares',''],['Inventory Shifts',''],['Prices Continue Moving',''],['Why Monitoring Matters','']],
+   caption:['Many travelers think airfare follows a straight line.',"It doesn't.",'Pricing changes throughout the life of a flight.','Understanding that journey helps explain why monitoring can create opportunities.'],
+   cta:'Save this for future travel planning.',
+   visual:[['Scene','Flight pricing timeline infographic.'],['Elements','Airplane route path · Timeline markers · Price graph · Airline icons'],['Style','Clean infographic with premium travel branding.'],['Purpose','Build authority and educate.']]},
+  {d:14,icon:'lounge',type:'Single Image',obj:'Trust + Social Proof',headline:'AVERAGE SAVINGS: $107 PER FLIGHT',sub:'Small fare changes can add up.',
+   caption:['Not every flight drops.','Not every traveler saves.','But opportunities happen more often than many people realize.','Our average savings per successful fare drop currently sits at approximately $107 per flight.','That\'s money that can stay in your travel budget.'],
+   cta:'What would you do with an extra $107 on your next trip?',
+   visual:[['Scene','Premium airport lounge.'],['Elements','Traveler relaxing · Laptop · Boarding pass · Large statistic display'],['Mood','Professional · Upscale · Trustworthy'],['Layout','Statistic is the hero. Logo space top. Website space bottom.']]}
+ ],
+ check:['Day 8 → Family Travel Scene','Day 9 → Luxury Vacation Concept','Day 10 → Airline Operations Center','Day 11 → Myth-Busting Graphic Carousel','Day 12 → Airport Gate Phone Scene','Day 13 → Flight Price Timeline','Day 14 → Airport Lounge Statistic Post']
+},
+{
+ id:'week3',n:'WEEK 3 CONTENT PLAN (DAYS 15–21)',theme:'Become The Trusted Airfare Expert',
+ goals:['Position (AB) as the authority','Deepen understanding of airfare pricing','Address family and business traveler pain points','Increase trust through education','Move audience closer to signup'],
+ feed:['4 Single Images','3 Carousels'],
+ flow:['Day 15 → Departure Board Environment','Day 16 → Mobile Alert Concept','Day 17 → Airfare Analytics Concept','Day 18 → Business Traveler Scene','Day 19 → Family Vacation Planning','Day 20 → Group Travel Concept','Day 21 → Concierge Service Visualization'],
+ days:[
+  {d:15,icon:'board',type:'Carousel',obj:'Authority Building',ctitle:'HOW AIRLINES CHANGE PRICES EVERY DAY',
+   slides:[['How Airlines Change Prices Every Day',''],['Airlines Monitor Demand Constantly','Every search, click, and booking helps shape pricing.'],['Seat Inventory Changes','As seats sell, prices often adjust.'],['Competitor Pricing Matters','Airlines constantly react to competing routes.'],['Seasonality Impacts Fares','Holidays and peak travel periods influence pricing.'],['Prices Can Change Many Times','Even within a single day.'],["That's Why Monitoring Matters","You booked the flight. We'll keep watching."]],
+   caption:['Most travelers assume airfare is based on one simple price.','In reality, airlines use complex pricing systems that react to demand, competition, inventory, and timing.','Understanding how airfare changes helps explain why opportunities can appear after booking.'],
+   cta:'Save this post for your next trip.',
+   visual:[['Scene','Massive international airport departure board.'],['Elements','Flight schedules · Gate changes · Travelers walking below · Dynamic pricing graphics subtly integrated'],['Mood','Authority · Industry insight · Professional'],['Layout','Large cover headline. Educational visual storytelling throughout carousel.']]},
+  {d:16,icon:'bell',type:'Single Image',obj:'Trust',headline:'ONE PRICE DROP. ONE ALERT. REAL SAVINGS.',sub:"Sometimes that's all it takes.",
+   caption:["You don't need to monitor airfare every day.","You don't need to open five travel apps.","You don't need to refresh airline websites.",'Sometimes all it takes is one notification at the right time.',"That's why monitoring matters."],
+   cta:'Would you want someone watching your airfare for you?',
+   visual:[['Scene','Traveler receiving notification on smartphone.'],['Subject','Business traveler at airport lounge.'],['Mood','Simple · Modern · Premium'],['Elements','Smartphone notification · Airport window · Aircraft outside'],['Layout','Minimal text. Strong visual focus.']]},
+  {d:17,icon:'analytics',type:'Carousel',obj:'Education',ctitle:'WHEN ARE FLIGHTS MOST LIKELY TO DROP?',
+   slides:[['When Are Flights Most Likely To Drop?',''],['When Demand Slows',''],['When Competitors Lower Prices',''],['When Airlines Adjust Inventory',''],['When New Promotions Launch',''],['No One Can Predict Every Drop','But Monitoring Helps You Catch Them.'],['Stay Informed. Travel Smarter.','']],
+   caption:["There isn't one magic day when airfare drops.",'Instead, pricing changes happen because of multiple market factors.',"The key isn't predicting every drop.","It's staying aware when they happen."],
+   cta:'Share this with someone planning a trip.',
+   visual:[['Scene','Airfare analytics dashboard.'],['Elements','Graphs · Route maps · Trend lines · Pricing indicators'],['Style','Travel-tech aesthetic.'],['Purpose','Position (AB) as a data-driven service.']]},
+  {d:18,icon:'briefcase',type:'Single Image',obj:'Business Traveler Awareness',headline:'YOU ALREADY DID THE HARD PART: BOOKING.',sub:"We'll handle the monitoring.",
+   caption:['Business travelers already juggle enough.','Meetings.','Deadlines.','Travel schedules.',"Constantly checking airfare shouldn't be another task on your list.","That's where we come in."],
+   cta:'Tag a frequent flyer.',
+   visual:[['Scene','Business traveler walking through airport.'],['Subject','Professional carrying laptop bag.'],['Mood','Confident · Professional · Efficient'],['Elements','Airport architecture · Carry-on luggage · Departure information'],['Layout','Bold headline with clean composition.']]},
+  {d:19,icon:'laptop',type:'Carousel',obj:'Family Travel Education',ctitle:'WHY FAMILIES BENEFIT MOST FROM FARE DROPS',
+   slides:[['Why Families Benefit Most From Fare Drops',''],['One Ticket Saving = Nice Bonus',''],['Four Tickets Saving = Bigger Impact',''],['Five Or Six Tickets? Savings Add Up Quickly',''],['Family Travel Is Expensive','Every Dollar Counts'],['Monitoring Helps Families Stay Aware',''],['More Tickets. More Opportunity.','']],
+   caption:['When airfare changes, families often feel the impact more than solo travelers.',"That's because fare differences apply across multiple tickets.",'Small changes can become meaningful savings.'],
+   cta:'Planning family travel this year?',
+   visual:[['Scene','Family planning vacation at home.'],['Elements','Laptop · Passports · Travel documents · Family discussion'],['Mood','Warm · Relatable · Optimistic'],['Purpose','Show a different travel stage before the airport.']]},
+  {d:20,icon:'group',type:'Single Image',obj:'Value Awareness',headline:'MORE TICKETS = MORE SAVINGS POTENTIAL',
+   caption:['A $40 fare difference might not seem significant.','Until you multiply it across multiple travelers.',"That's why larger reservations often create bigger opportunities."],
+   cta:'How many people are usually in your travel group?',
+   visual:[['Scene','Group boarding scene.'],['Subjects','Multiple travelers walking toward departure gate.'],['Mood','Travel excitement.'],['Elements','Boarding passes · Carry-ons · Departure gate'],['Layout','Clean statistic-driven design.']]},
+  {d:21,icon:'monitor',type:'Carousel',obj:'Brand Positioning',ctitle:'WHAT (AB) DOES IN 15 MINUTES THAT MOST TRAVELERS NEVER DO',
+   slides:[['What (AB) Does In 15 Minutes That Most Travelers Never Do',''],['Checks Current Fare',''],['Compares Historical Pricing',''],['Monitors New Opportunities',''],['Keeps Watching After Booking',''],['Helps Travelers Stay Informed',''],["You Travel. We'll Watch.",'']],
+   caption:['Most travelers stop paying attention to airfare after booking.','Monitoring takes time.','Consistency.','Patience.','That\'s why many opportunities go unnoticed.','Swipe through to see how (AB) helps.'],
+   cta:'Save this post for your next flight.',
+   visual:[['Scene','Premium travel concierge workspace.'],['Elements','Large monitoring screens · Flight tracking dashboards · Travel analytics · Modern office environment'],['Mood','High-end concierge service.'],['Purpose','Strengthen the "Butler" positioning and differentiate from basic travel apps.']]}
+ ],
+ check:['Day 15 → International Departure Board','Day 16 → Mobile Alert Notification','Day 17 → Airfare Analytics Dashboard','Day 18 → Business Traveler Airport Scene','Day 19 → Family Vacation Planning At Home','Day 20 → Group Boarding Experience','Day 21 → Concierge Monitoring Workspace']
+},
+{
+ id:'week4',n:'WEEK 4 CONTENT PLAN (DAYS 22–31)',theme:'Turn Trust Into Action',
+ goals:['Increase conversions','Eliminate objections','Strengthen authority','Reinforce social proof','Drive website visits'],
+ feed:['5 Single Images','5 Carousels'],
+ flow:['Day 22 → Travel Budget Concept','Day 23 → Customer Benefits Carousel','Day 24 → Airport Lounge Relaxation Scene','Day 25 → Interactive Checklist Carousel','Day 26 → Statistics & Milestone Graphic','Day 27 → Hidden Cost Educational Carousel','Day 28 → Airport Window Reflection Scene','Day 29 → Ultimate Service Explainer Carousel','Day 30 → Brand Story / Positioning Graphic','Day 31 → Month-End Conversion Post'],
+ days:[
+  {d:22,icon:'view',type:'Single Image',obj:'Awareness',headline:'IMAGINE FINDING MONEY IN A FLIGHT YOU ALREADY BOOKED.',sub:"That's the opportunity most travelers never think about.",
+   caption:['Most people only focus on saving money before they buy.',"But airfare doesn't stop changing after purchase.",'Sometimes opportunities appear later.','The question is:','Would you know if they did?'],
+   cta:'Would you check your airfare after booking?',
+   visual:[['Scene','Traveler reviewing travel plans at a luxury hotel balcony overlooking a destination city.'],['Mood','Aspirational · Premium · Relaxed'],['Purpose','Connect airfare savings with better travel experiences.']]},
+  {d:23,icon:'star',type:'Carousel',obj:'Benefits',ctitle:'WHY TRAVELERS USE (AB)',
+   slides:[['Why Travelers Use (AB)',''],['Save Time','Stop checking prices manually.'],['Stay Informed','Know when opportunities appear.'],['Travel Smarter','Make informed decisions.'],['Reduce Stress','One less thing to worry about.'],['Keep More Travel Budget','Every dollar matters.'],["You Travel. We'll Watch.",'']],
+   caption:["Travelers don't use (AB) because they enjoy tracking airfare.","They use it because they don't want to.",'Swipe to see why monitoring has become part of smarter travel planning.'],
+   cta:'Which benefit matters most to you?',
+   visual:[['Scene','Premium traveler lifestyle carousel.'],['Elements','Airport lounge · Vacation moments · Business travel · Family travel'],['Style','Editorial magazine aesthetic.']]},
+  {d:24,icon:'coffee',type:'Single Image',obj:'Pain Point',headline:'STOP REFRESHING FLIGHT PRICES.',sub:"We'll do it for you.",
+   caption:["Most travelers don't have time to repeatedly check airfare.",'And honestly?',"They shouldn't have to.",'Travel should be exciting.','Not another task on your to-do list.'],
+   cta:'Tag someone who constantly checks prices.',
+   visual:[['Scene','Airport lounge relaxation scene.'],['Subject','Traveler enjoying coffee while looking out at aircraft.'],['Mood','Peace of mind.'],['Purpose','Visually communicate convenience.']]},
+  {d:25,icon:'checklist',type:'Carousel',obj:'Interactive Education',ctitle:'CAN YOUR FLIGHT STILL GET CHEAPER?',
+   slides:[['Can Your Flight Still Get Cheaper?',''],['Did You Book Recently?','✔ Possible'],['Are You Flying Months From Now?','✔ Possible'],['Did Your Airline Change Fares?','✔ Possible'],['Is Competition Increasing?','✔ Possible'],['No One Knows For Sure','But Monitoring Helps.'],['Stay Informed. Travel Smarter.','']],
+   caption:['Not every flight drops.','But many travelers never know because they stop checking.','Swipe through this quick checklist.'],
+   cta:'Save this before your next trip.',
+   visual:[['Scene','Interactive checklist design.'],['Elements','Checkboxes · Flight icons · Travel graphics'],['Style','Clean modern infographic.']]},
+  {d:26,icon:'globe',type:'Single Image',obj:'Trust',headline:'350+ FLIGHTS TRACKED AND COUNTING.',sub:'Every flight teaches us something.',
+   caption:['Every monitored flight provides more insight into how pricing behaves.','And every traveler helps us continue building smarter travel habits.','Thank you for trusting us with your journeys.'],
+   cta:'Where are you flying next?',
+   visual:[['Scene','Global flight network visualization.'],['Elements','World map · Flight paths · Statistics'],['Mood','Authority · Scale · Trust']]},
+  {d:27,icon:'eye',type:'Carousel',obj:'Education',ctitle:'THE HIDDEN COST OF NOT MONITORING YOUR FLIGHT',
+   slides:[['The Hidden Cost Of Not Monitoring Your Flight',''],['Missed Price Changes',''],['Missed Airline Credits',''],['Missed Travel Budget Opportunities',''],['Missed Peace Of Mind',''],['Awareness Creates Opportunity',''],['Stay Informed.','']],
+   caption:["Sometimes the biggest cost isn't paying too much.","It's never knowing there was another option.",'Monitoring creates awareness.','Awareness creates opportunities.'],
+   cta:'Share this with a frequent traveler.',
+   visual:[['Scene','Split-screen comparison concept.'],['Elements','Missed opportunity side · Informed traveler side'],['Style','High-end educational design.']]},
+  {d:28,icon:'window',type:'Single Image',obj:'Mindset Shift',headline:'THE BEST TIME TO SAVE MIGHT BE AFTER YOU BOOK.',
+   caption:['Most travel advice focuses on finding the best fare before booking.',"But airfare doesn't stop moving after purchase.","That's why monitoring matters."],
+   cta:'Agree or disagree?',
+   visual:[['Scene','Traveler looking through airport terminal window at sunset.'],['Mood','Reflective · Aspirational'],['Purpose','Strong emotional travel image.']]},
+  {d:29,icon:'info',type:'Carousel',obj:'Full Service Explanation',ctitle:'EVERYTHING YOU NEED TO KNOW ABOUT (AB)',
+   slides:[['Everything You Need To Know About (AB)',''],['What We Do',''],["Who It's For",''],['How Monitoring Works',''],['Why Travelers Use It',''],['What Makes Us Different',''],["You Book. We'll Watch.",'']],
+   caption:['New here?','This is the perfect introduction.','Everything you need to know about (AB) in one quick guide.'],
+   cta:'Save this post.',
+   visual:[['Scene','Premium service explainer carousel.'],['Elements','Dashboard visuals · Airfare tracking · Travel concierge imagery'],['Style','Premium SaaS meets luxury travel.']]},
+  {d:30,icon:'runway',type:'Single Image',obj:'Brand Positioning',headline:'YOU BOOKED THE FLIGHT. NOW LET US WATCH IT.',
+   caption:['Simple.',"That's the entire idea behind (AB).",'Book your flight.','Enjoy planning your trip.',"We'll keep an eye on the airfare."],
+   cta:'Visit our website to learn more.',
+   visual:[['Scene','Cinematic airport runway at sunrise.'],['Elements','Aircraft preparing for departure · Clean horizon · Strong typography'],['Mood','Confident · Premium · Brand-defining']]},
+  {d:31,icon:'walk',type:'Single Image',obj:'Conversion',headline:'YOUR NEXT FLIGHT DESERVES A SECOND LOOK.',sub:"Don't stop paying attention after booking.",
+   caption:["The smartest travelers don't just focus on booking.",'They stay informed afterward.','If you already have a trip booked, (AB) can help you keep an eye on what happens next.',"Because travel planning shouldn't end at checkout."],
+   cta:'Visit our website and see how it works.',
+   visual:[['Scene','Modern travelers use their phone while walking through an airport concourse.'],['Mood','Forward-looking · Action-oriented'],['Elements','Motion · Travel energy · Clean premium composition'],['Purpose','Strong month-end conversion-focused post.']]}
+ ],
+ check:['Day 22 → Luxury Destination Balcony','Day 23 → Traveler Benefits Editorial Carousel','Day 24 → Airport Lounge Relaxation','Day 25 → Interactive Checklist Design','Day 26 → Global Flight Network Map','Day 27 → Split-Screen Opportunity Comparison','Day 28 → Airport Window Sunset Scene','Day 29 → Premium Service Explainer Carousel','Day 30 → Runway Sunrise Hero Image','Day 31 → Airport Concourse Action Scene']
+}
+];
+
+/* ---------- RENDER ---------- */
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+function svg(k){return '<svg viewBox="0 0 24 24" fill="none">'+(I[k]||I.plane)+'</svg>';}
+function cap(lines){return '<div class="caption">'+lines.map(l=>'<span class="ln">'+esc(l)+'</span>').join('')+'</div>';}
+function visual(v){
+  return '<div class="visual"><div class="vh">'+svg('eye')+'Visual Direction</div><div class="vgrid">'+
+    v.map(([k,val])=>'<div class="vf"><div class="k">'+esc(k)+'</div><div class="v">'+esc(val)+'</div></div>').join('')+'</div></div>';
+}
+function dayHTML(day){
+  const isCar=day.type==='Carousel';
+  let body='';
+  if(isCar){
+    body+='<div class="ctitle">Carousel Title</div><div class="headline">'+esc(day.ctitle)+'</div>';
+    body+='<div class="block"><div class="lbl">Slides</div><div class="slides">'+
+      day.slides.map((s,i)=>'<div class="slide'+(i===0?' cover':'')+'"><div class="sn">Slide '+(i+1)+'</div><div class="st">'+esc(s[0])+'</div>'+(s[1]?'<div class="sb">'+esc(s[1])+'</div>':'')+'</div>').join('')+
+      '</div></div>';
+  }else{
+    body+='<div class="headline">'+esc(day.headline)+'</div>';
+    if(day.sub) body+='<div class="subhead">'+esc(day.sub)+'</div>';
+  }
+  body+='<div class="block"><div class="lbl">Caption</div>'+cap(day.caption)+(day.hashtags?'<div class="hashtags">'+esc(day.hashtags)+'</div>':'')+'</div>';
+  body+='<div class="cta"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><div><span class="lbl">CTA</span><span class="ct">'+esc(day.cta)+'</span></div></div>';
+  body+=visual(day.visual);
+  return '<div class="day reveal">'+
+    '<div class="day-top"><div class="day-num"><span class="dl">DAY</span><span class="dn">'+day.d+'</span></div>'+
+    '<div class="meta"><div class="pills"><span class="pill type'+(isCar?' car':'')+'">'+esc(day.type)+'</span><span class="pill obj">'+esc(day.obj)+'</span></div></div>'+
+    '<div class="ic">'+svg(day.icon)+'</div></div>'+
+    '<div class="day-body">'+body+'</div></div>';
+}
+function weekHTML(w){
+  let h='<div class="week-band" id="'+w.id+'"><div class="wrap"><div class="week-head reveal">';
+  h+='<div class="wk-n">'+esc(w.n)+'</div><div class="wk-theme">'+esc(w.theme)+'</div>';
+  h+='<div class="wk-meta"><div><h4>Goal</h4><ul>'+w.goals.map(g=>'<li>'+esc(g)+'</li>').join('')+'</ul></div>';
+  h+='<div><h4>Feed Balance</h4><div class="chips">'+w.feed.map(f=>'<span>'+esc(f)+'</span>').join('')+'</div></div></div>';
+  h+='<div style="margin-top:24px"><h4 style="font-family:var(--fm);font-weight:500;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent-soft);margin-bottom:12px">Visual Flow</h4><div class="flow">'+
+     w.flow.map(f=>{const p=f.split(' → ');return '<div class="f"><b>'+esc(p[0])+'</b> → '+esc(p[1]||'')+'</div>';}).join('')+'</div></div>';
+  h+='</div>';
+  h+='<div class="days" style="margin-top:22px">'+w.days.map(dayHTML).join('')+'</div>';
+  h+='<div class="feedcheck reveal"><h4>'+esc(w.n.split(' (')[0])+' — Feed Aesthetic Check</h4><div class="fc-grid">'+
+     w.check.map(c=>{const p=c.split(' → ');return '<div class="fc"><b>'+esc(p[0])+'</b><span>'+esc(p[1]||'')+'</span></div>';}).join('')+'</div></div>';
+  h+='</div></div>';
+  return h;
+}
+document.getElementById('content').innerHTML=WEEKS.map(weekHTML).join('');
+
+/* interactions */
+const hdr=document.getElementById('hdr');
+addEventListener('scroll',()=>hdr.classList.toggle('scrolled',scrollY>40));
+const mt=document.getElementById('mt'),jp=document.getElementById('jump');
+mt.addEventListener('click',()=>jp.classList.toggle('open'));
+jp.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>jp.classList.remove('open')));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
